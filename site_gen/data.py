@@ -734,10 +734,13 @@ SERVICES = [
     },
     {
         # Max, 2026-10-29: any brand, refrigerant work done in-house, installs too.
-        # Service call $80 like every page (owner, 2026-11-16); travel fee
+        # Service call $120, NOT the $80 on appliance repairs: this is
+        # refrigeration work. Owner confirmed 2026-12-09 after the 2026-11-16
+        # audit had flattened it to $80. Do not "unify" it with the other
+        # pages. Waived on approval like every Fortex call; travel fee
         # outside Orange County (amount not fixed, so not printed).
         "slug": "wine-cellar-cooling-repair", "name": "Wine Cellar Cooling Repair",
-        "short": "Wine Cellar Cooling",
+        "short": "Wine Cellar Cooling", "service_fee": "$120",
         "icon": "wine", "photo": "cellar-room", "photo_2": "job-wine-room-glass-doors",
         "related": ["wine-cooler-repair", "refrigerator-repair", "commercial-freezer-repair"],
         "meta_desc": "Wine cellar cooling repair, service and installation in Orange County: split, ducted and self-contained systems, any brand, refrigerant work in-house. Call (949) 478-0089.",
@@ -745,11 +748,11 @@ SERVICES = [
         "card": "Cellar not holding temperature? We repair and install wine cellar cooling systems.",
         "intro": "A wine cellar cooling system is a small refrigeration system: a compressor, a condenser, an evaporator and a controller, often split between the cellar, the attic and the outside wall. We service all of it, including the refrigerant work, on every brand.",
         "pricing": {
-            "lead_html": "Your wine cellar service call is <b class=\"free\">FREE</b> with any repair. Otherwise, it's $80 within Orange County.",
-            "short": "Your wine cellar service call is free with any repair. Otherwise, it's $80 within Orange County.",
+            "lead_html": "Your wine cellar service call is <b class=\"free\">FREE</b> with any repair. Otherwise, it's $120 within Orange County.",
+            "short": "Your wine cellar service call is free with any repair. Otherwise, it's $120 within Orange County.",
             "simple": "Sometimes it is something simple: a tripped breaker, a controller set wrong, or a drain line that has backed up. We sort it out on the same visit, covered by the service call.",
-            "title": "Free with any repair, otherwise $80",
-            "text": "The service call is $80 within Orange County, the same as every Fortex service, and it is waived once you approve the repair. Outside Orange County we add a travel fee and tell you the amount when you call, before anything is booked. After the diagnosis you get the full repair price before any work starts.",
+            "title": "Free with any repair, otherwise $120",
+            "text": "Wine cellar systems are refrigeration work, so the call-out is higher than on our appliance repairs: $120 within Orange County rather than $80. Like every Fortex service, it is waived once you approve the repair. Outside Orange County we add a travel fee and tell you the amount when you call, before anything is booked. After the diagnosis you get the full repair price before any work starts.",
         },
         "symptoms": [
             'Cellar temperature creeping up and not coming back down',
@@ -795,7 +798,7 @@ SERVICES = [
             ('Do you handle the refrigerant yourselves?',
              'Yes. Leak checks, recovery and recharging are done by our own technicians, not passed on to someone else.'),
             ('How much is the service call?',
-             'It is $80 within Orange County, the same as every Fortex service call, and it is waived once you approve the repair, so if we fix it you pay nothing for the visit. Outside Orange County we add a travel fee and tell you the amount when you call. After the diagnosis you get the full repair price before any work starts.'),
+             'For wine cellar systems it is $120 within Orange County, rather than the $80 on appliance repairs, because this is refrigeration work. Like every Fortex service call it is waived once you approve the repair, so if we fix it you pay nothing for the visit. Outside Orange County we add a travel fee and tell you the amount when you call. After the diagnosis you get the full repair price before any work starts.'),
             ('Do you install new wine cellar cooling systems?',
              'Yes. We look at the room first: its size, the glass, the insulation and where the equipment can go, and then quote the installation. A system that is too small for a glass room runs nonstop and never quite gets there.'),
             ('My cellar is warming up. Is my wine at risk?',

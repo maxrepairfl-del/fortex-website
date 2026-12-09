@@ -118,8 +118,9 @@ def llms_txt():
         f"- Book online: {u}/book/", "",
         "## Pricing and warranty", "",
         f"- {_PRICE}",
-        "- The $80 service call applies to every service, wine cellar cooling included; "
-        "outside Orange County a travel fee is quoted when you call.",
+        "- The $80 service call applies to every appliance repair. Wine cellar cooling "
+        "systems are refrigeration work and carry a $120 service call; it is waived on "
+        "approval the same way. Outside Orange County a travel fee is quoted when you call.",
         "- Dryer vent: we inspect exhaust restrictions and clean dryer vents that exit through an exterior side wall; "
         "we do not clean vents that exit through the roof.",
         f"- Warranty: {SITE['warranty'].replace(' · ', ', ')}.", "",

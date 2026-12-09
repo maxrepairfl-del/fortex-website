@@ -33,9 +33,15 @@ def photo_card(href, photo, title, desc="", more="Learn more", ic=None):
 
 
 # ----------------------------------------------------------- shared fragments
-def steps_section(heading="What to expect", sub="From first call to a working appliance, with no surprises along the way."):
+def steps_section(heading="What to expect", sub="From first call to a working appliance, with no surprises along the way.",
+                  fee="$80"):
+    # fee: the service call printed in step 4. Defaults to the $80 on appliance
+    # repairs; wine cellar cooling is refrigeration work and passes $120, so
+    # this block can never contradict that page's own pricing (owner, 2026-12-09).
     rows = ""
     for i, (ic, title, body) in enumerate(STEPS, 1):
+        if fee != "$80":
+            title = title.replace("$80", fee)
         rows += f"""<li class="steps-row">
   <span class="steps-n">{i}</span>
   <div><h3>{esc(title)}</h3><p>{esc(body)}</p></div>
@@ -619,7 +625,7 @@ def render_service(s):
 {_brand_links(s['slug'])}
 {gallery_block(s)}
 {types_block(s)}
-{steps_section()}
+{steps_section(fee=s.get('service_fee', '$80'))}
 {why_split(s.get('photo_2', s['photo']), heading='Why choose Fortex for your repair')}
 <section class="section section--surface"><div class="wrap">
   <div class="section-head center"><p class="eyebrow">FAQ</p><h2>{esc(s['noun'])} repair FAQs</h2></div>
