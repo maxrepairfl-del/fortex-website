@@ -990,7 +990,7 @@ details.story--inline { margin: 18px 0 22px; scroll-margin-top: 90px; }
 /* Phone field error (form fixes 2026-11-21) */
 .field-error { margin: 6px 0 0; font-size: .88rem; color: var(--red-ink, #9b1c1c); }
 input[aria-invalid="true"] { border-color: var(--red, #c8102e); }
-.svc-group__note { margin: 10px 0 0; font-size: .88rem; color: var(--muted, #6b7280); line-height: 1.5; }
+.svc-group__note { margin: 4px 20px 18px; font-size: .88rem; color: var(--muted, #6b7280); line-height: 1.5; }
 
 /* Repair-story cards inside problem groups (dryer UX brief 2026-11-21) */
 .problem-group { max-width: 860px; background: var(--surface, #f6f7f9); border-radius: var(--r-lg, 16px); padding: 28px; margin: 0 0 48px; scroll-margin-top: 90px; }
