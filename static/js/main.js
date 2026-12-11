@@ -215,7 +215,7 @@
     box.innerHTML = "<strong></strong><span></span>" + (withContacts
       ? '<span class="form-error__cta">' +
           (TEL ? '<a class="btn btn--primary" href="' + TEL + '">' + TEL_TEXT.trim() + "</a>" : "") +
-          (SMS ? '<a class="btn btn--outline" href="' + SMS + '">Text us</a>' : "") +
+          (SMS ? '<a class="btn btn--outline" href="' + SMS + '" data-calltrk-noswap>Text us</a>' : "") +
         "</span>"
       : "");
     box.querySelector("strong").textContent = title;
@@ -591,3 +591,32 @@ document.addEventListener("click", function (e) {
   var s = d.querySelector("summary");
   if (s) s.focus({ preventScroll: true });
 });
+
+
+/* ---------- CallRail: tracking number in tel: links only ----------
+   The visible number always stays 949-478-0089 (body has
+   data-calltrk-noswap, so CallRail rewrites nothing on its own). Once its
+   script has loaded we ask it for this visitor's session number and put that
+   into the tel: links, so a tap is attributed to the visit's source. If the
+   script is blocked or slow, the links keep dialling the real number. */
+(function () {
+  if (!document.body || !document.body.hasAttribute("data-calltrk-noswap")) return;
+  var BASE = "9494780089", tries = 0;
+  function apply(num) {
+    num = String(num || "").replace(/\D/g, "").slice(-10);
+    if (num.length !== 10 || num === BASE) return;
+    var links = document.querySelectorAll('a[href^="tel:"]');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute("href").replace(/\D/g, "").slice(-10) === BASE)
+        links[i].setAttribute("href", "tel:+1" + num);
+    }
+  }
+  (function wait() {
+    var ct = window.CallTrk;
+    if (ct && typeof ct.getSwapNumbers === "function") {
+      try { ct.getSwapNumbers([BASE], function (map) { apply(map && map[BASE]); }); } catch (e) {}
+      return;
+    }
+    if (++tries < 50) setTimeout(wait, 200);
+  })();
+})();

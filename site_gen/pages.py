@@ -1087,7 +1087,7 @@ def render_book():
         <h3>Prefer to call or text?</h3>
         <p style="margin-bottom:16px;font-size:.95rem;color:var(--muted)">We're happy to help and answer your questions.</p>
         <a class="btn btn--primary btn--block" href="{SITE['phone_href']}">{icon('phone', size=18)} {esc(SITE['phone'])}</a>
-        <a class="btn btn--outline btn--block" style="margin-top:10px" href="{SITE['sms_href']}">{icon('chat', size=18)} Text Us</a>
+        <a class="btn btn--outline btn--block" style="margin-top:10px" href="{SITE['sms_href']}" data-calltrk-noswap>{icon('chat', size=18)} Text Us</a>
       </div>
     </aside>
   </div>
@@ -1125,7 +1125,7 @@ def render_thankyou():
     <p class="ty-note">Nothing is booked until we have spoken. If you would rather not wait for our call, reach us directly.</p>
     <div class="hero-cta" style="margin-top:20px">
       <a class="btn btn--primary btn--lg" href="{SITE['phone_href']}">{icon('phone', size=20)} {esc(SITE['phone'])}</a>
-      <a class="btn btn--outline btn--lg" href="{SITE['sms_href']}">{icon('chat', size=20)} Text us</a>
+      <a class="btn btn--outline btn--lg" href="{SITE['sms_href']}" data-calltrk-noswap>{icon('chat', size=20)} Text us</a>
     </div>
   </div>
 </div></section>

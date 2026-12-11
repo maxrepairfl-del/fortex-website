@@ -194,6 +194,12 @@ def page(title, desc, path, body, extra_schema=None, og_image="fortex-og-portrai
             + "".join(calls)
             + "},true);</script>\n"
         )
+    cr = SITE.get("callrail_swap_src", "")
+    callrail = f'<script type="text/javascript" src="{esc(cr)}"></script>\n' if cr else ""
+    # The visible number never changes: data-calltrk-noswap on <body> keeps
+    # CallRail off every text node and link, and main.js puts the session's
+    # pool number into the tel: links only (CallTrk.getSwapNumbers).
+    noswap = " data-calltrk-noswap" if cr else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -220,7 +226,7 @@ def page(title, desc, path, body, extra_schema=None, og_image="fortex-og-portrai
 <link rel="stylesheet" href="{asset("/css/styles.css")}">
 {schema_tag}
 </head>
-<body data-sms="{esc(SITE['sms_href'])}">
+<body data-sms="{esc(SITE['sms_href'])}"{noswap}>
 {promobar()}
 {header(path, book_href)}
 {mobile_nav(book_href)}
@@ -232,7 +238,7 @@ def page(title, desc, path, body, extra_schema=None, og_image="fortex-og-portrai
 <script src="{asset("/js/main.js")}" defer></script>
 <script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script>
 <script defer src="/_vercel/insights/script.js"></script>
-</body>
+{callrail}</body>
 </html>"""
 
 
