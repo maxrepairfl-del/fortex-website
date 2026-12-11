@@ -39,6 +39,10 @@ SITE = {
     "google_ads_lead_send_to": "",
     # ChatGPT Ads (OpenAI) pixel. Empty string drops it. Debug logs events to the
     # browser console; switch off once the event stream shows conversions.
+    # CallRail dynamic number insertion (Website pool, swap target 949-478-0089).
+    # Loaded once before </body>; the page keeps the real number until it runs,
+    # so a blocked script leaves a working phone. Empty string drops it.
+    "callrail_swap_src": "//cdn.callrail.com/companies/896101198/f69d3ef050167b63604e/12/swap.js",
     "openai_pixel_id": "YJVHhAoFRAe2LgskcGj3md",
     "openai_pixel_debug": False,
     # ChatGPT Ads custom conversion fired on every tel: link click.
