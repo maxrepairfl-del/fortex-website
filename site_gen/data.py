@@ -47,16 +47,16 @@ SITE = {
     "openai_pixel_debug": False,
     # ChatGPT Ads custom conversion fired on every tel: link click.
     "openai_call_event": "clicktocall",
-    # Ratings and counts, checked against the live profiles 2026-10-28. Used in
+    # Ratings and counts, checked against the live profiles 2026-12-11. Used in
     # the visible copy on the reviews page and the trust strip; update here and
     # they change everywhere. Yelp slipped to 4.9 after a 1-star on 2026-08-20 —
     # never round this up, a published rating has to match the source profile.
     "yelp_rating": "4.9",
-    "yelp_reviews": 126,
-    "google_rating": "5.0",  # 5.0 on 56 reviews, 2026-10-28
-    "google_reviews": 56,
+    "yelp_reviews": 134,
+    "google_rating": "5.0",  # 5.0 on 61 reviews, 2026-12-11
+    "google_reviews": 61,
     # Date the four values above were last checked against the live profiles.
-    "ratings_checked": "2026-10-28",
+    "ratings_checked": "2026-12-11",
     "license": "50759",
     "region": "Orange County, CA",
     "tagline": "Same-Day Appliance Repair in Orange County",
