@@ -194,8 +194,6 @@ def page(title, desc, path, body, extra_schema=None, og_image="fortex-og-portrai
             + "".join(calls)
             + "},true);</script>\n"
         )
-    cr = SITE.get("callrail_swap_src", "")
-    callrail = f'<script type="text/javascript" src="{esc(cr)}"></script>\n' if cr else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -234,7 +232,7 @@ def page(title, desc, path, body, extra_schema=None, og_image="fortex-og-portrai
 <script src="{asset("/js/main.js")}" defer></script>
 <script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script>
 <script defer src="/_vercel/insights/script.js"></script>
-{callrail}</body>
+</body>
 </html>"""
 
 

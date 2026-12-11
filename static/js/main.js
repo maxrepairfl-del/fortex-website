@@ -215,7 +215,7 @@
     box.innerHTML = "<strong></strong><span></span>" + (withContacts
       ? '<span class="form-error__cta">' +
           (TEL ? '<a class="btn btn--primary" href="' + TEL + '">' + TEL_TEXT.trim() + "</a>" : "") +
-          (SMS ? '<a class="btn btn--outline" href="' + SMS + '" data-calltrk-noswap>Text us</a>' : "") +
+          (SMS ? '<a class="btn btn--outline" href="' + SMS + '">Text us</a>' : "") +
         "</span>"
       : "");
     box.querySelector("strong").textContent = title;
