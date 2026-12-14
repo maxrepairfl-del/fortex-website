@@ -156,22 +156,10 @@ def page(title, desc, path, body, extra_schema=None, og_image="fortex-og-portrai
         + "".join(f"gtag('config','{esc(i)}');" for i in gids)
         + "</script>\n"
     ) if gids else ""
-    # ChatGPT Ads pixel, OpenAI's setup snippet verbatim apart from the ID.
-    oai = SITE.get("openai_pixel_id", "")
-    if oai:
-        dbg = "true" if SITE.get("openai_pixel_debug") else "false"
-        ads_tag += (
-            "<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};"
-            "q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;"
-            "var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f)}"
-            '(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");'
-            f'oaiq("init",{{pixelId:"{esc(oai)}",debug:{dbg}}});</script>\n'
-        )
-    # Click-to-call conversions for every ad platform, from one listener.
+    # Click-to-call conversions for Google Ads and GA4, from one listener.
     # Google's snippet cancels the click and dials only after its callback;
     # sending alongside the click lets the dialer open immediately.
     call_to = SITE.get("google_ads_call_send_to", "")
-    oai_call = SITE.get("openai_call_event", "")
     calls = []
     if gids and call_to:
         calls.append(
@@ -182,10 +170,6 @@ def page(title, desc, path, body, extra_schema=None, og_image="fortex-og-portrai
         # GA4 only (send_to), so Ads never sees a second copy of the call.
         calls.append(
             f"gtag('event','click_to_call',{{send_to:'{esc(ga)}',transport_type:'beacon'}});"
-        )
-    if oai and oai_call:
-        calls.append(
-            f"if(window.oaiq)oaiq('measure','custom',{{type:'custom'}},{{custom_event_name:'{esc(oai_call)}'}});"
         )
     if calls:
         ads_tag += (

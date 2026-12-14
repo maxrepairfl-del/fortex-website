@@ -1144,7 +1144,6 @@ def render_thankyou():
   if (seen.indexOf(lid) >= 0) return;
   seen.push(lid);
   try {{ localStorage.setItem(k, JSON.stringify(seen.slice(-20))); }} catch (e) {{}}
-  if (window.oaiq) oaiq("measure", "lead_created", {{ type: "customer_action" }});
   if (!window.gtag) return;
   var ga = "{esc(SITE.get('google_analytics_id', ''))}";
   if (ga) gtag("event", "generate_lead", {{
